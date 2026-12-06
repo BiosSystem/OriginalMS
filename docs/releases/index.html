@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OriginalMS Releases</title>
+<meta name="description" content="Download current and previous BiosSystem releases across macOS, Windows, Linux, Android, and source packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff;
+    --surface-header: rgba(255, 255, 255, 0.85);
+    --surface-container: #f8f9fc;
+    --surface-high: #eff2f7;
+    --surface-higher: #e6eaf0;
+    --code-bg: #f8f9fa;
+    --code-border: #dadce0;
+    --ink: #121317;
+    --ink-link: #202124;
+    --ink-muted: #45474d;
+    --ink-subtle: #5f6368;
+    --divider: rgba(33, 34, 38, 0.06);
+    --outline: rgba(33, 34, 38, 0.12);
+    --accent: #1a73e8;
+    --accent-bright: #3279f9;
+    --pill-dark-bg: #121317;
+    --pill-dark-ink: #ffffff;
+    --nav-height: 56px;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --surface: #121317;
+    --surface-header: rgba(18, 19, 23, 0.88);
+    --surface-container: #1a1c22;
+    --surface-high: #22252d;
+    --surface-higher: #2a2e38;
+    --code-bg: #16181e;
+    --code-border: #2e323d;
+    --ink: #f1f3f4;
+    --ink-link: #e8eaed;
+    --ink-muted: #9aa0a6;
+    --ink-subtle: #80868b;
+    --divider: rgba(255, 255, 255, 0.08);
+    --outline: rgba(255, 255, 255, 0.14);
+    --accent: #8ab4f8;
+    --accent-bright: #8ab4f8;
+    --pill-dark-bg: #f1f3f4;
+    --pill-dark-ink: #121317;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 17px/1.48 var(--font-sans);
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Sticky Top Navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    background: var(--surface-header);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--divider);
+  }
+  .header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font: 600 16px/1 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 12px/1 var(--font-mono);
+  }
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .top-nav a {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+  }
+  .top-nav a:hover, .top-nav a.active { color: var(--ink); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+  }
+  .pill-btn.secondary {
+    background: var(--surface-container);
+    border-color: var(--outline);
+    color: var(--ink);
+  }
+  .pill-btn.secondary:hover { background: var(--surface-high); }
+  .pill-btn.primary {
+    background: var(--pill-dark-bg);
+    color: var(--pill-dark-ink);
+  }
+  .pill-btn.primary:hover { opacity: 0.88; }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Main Container */
+  .releases-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 72px 80px;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 72px;
+  }
+  .hero-copy { max-width: 640px; }
+  .hero-title {
+    margin: 0 0 22px;
+    font: 500 54px/1.05 var(--font-display);
+    letter-spacing: -0.95px;
+    color: var(--ink);
+  }
+  .cursor-bar {
+    display: inline-block;
+    width: 3px;
+    height: 0.88em;
+    vertical-align: -0.06em;
+    margin-left: 6px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #3279f9 0%, #7c3aed 100%);
+    animation: blink 1.15s steps(1, end) infinite;
+  }
+  @keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor-bar { animation: none; } }
+
+  .hero-desc {
+    margin: 0;
+    font-size: 17.5px;
+    line-height: 1.48;
+    color: var(--ink-muted);
+    max-width: 600px;
+  }
+  .hero-actions {
+    flex-shrink: 0;
+    padding-top: 8px;
+  }
+  .changelog-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--surface-container);
+    border: 1px solid var(--divider);
+    font: 500 14.5px/1 var(--font-sans);
+    color: var(--ink);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .changelog-pill:hover {
+    background: var(--surface-high);
+    border-color: var(--outline);
+  }
+
+  /* Product Tabs */
+  .release-tabs {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .release-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    position: relative;
+    background: none;
+    border: 0;
+    padding: 14px 0 16px;
+    font: 500 18px/1.2 var(--font-display);
+    color: var(--ink-subtle);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  /* Version Accordion Rows */
+  .versions-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .version-row {
+    border-bottom: 1px solid var(--divider);
+    min-height: 60px;
+  }
+  .version-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 20px 0;
+  }
+  .version-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    grid-column: 1;
+    cursor: pointer;
+    user-select: none;
+    padding-right: 16px;
+  }
+  .version-label {
+    font-size: 16px;
+    color: var(--ink-muted);
+    min-width: 60px;
+  }
+  .version-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .version-link {
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color 0.15s ease;
+    width: fit-content;
+  }
+  .version-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .version-date {
+    font-size: 12.5px;
+    color: var(--ink-subtle);
+  }
+  .version-toggle {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.2s ease;
+  }
+  .version-toggle:hover { background: var(--surface-high); color: var(--ink); }
+  .version-row.expanded .version-toggle svg { transform: rotate(180deg); }
+
+  .version-details {
+    grid-column: 2 / span 3;
+    padding-right: 40px;
+    display: none;
+  }
+  .version-row.expanded .version-details { display: block; }
+
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .platform-col {
+    position: relative;
+    padding: 0 24px 8px;
+  }
+  .platform-col::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 1px;
+    background: var(--divider);
+  }
+  .platform-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    font: 500 15.5px/1.2 var(--font-display);
+    color: var(--ink);
+  }
+  .platform-head svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .artifact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .download-link {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--ink-link);
+    transition: color 0.15s ease;
+    word-break: break-word;
+  }
+  .download-link svg {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--ink-subtle);
+    transition: color 0.15s ease;
+  }
+  .download-link:hover { color: var(--accent); }
+  .download-link:hover svg { color: var(--accent); }
+  .asset-size {
+    display: inline-block;
+    margin-left: 6px;
+    font: 400 12px/1 var(--font-mono);
+    color: var(--ink-subtle);
+  }
+  .empty-assets {
+    font-size: 14px;
+    color: var(--ink-subtle);
+    padding: 2px 24px;
+  }
+
+  /* Collapsible CLI / Package Block */
+  .cli-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--divider);
+  }
+  details.cli-accordion {
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    background: var(--surface-container);
+    overflow: hidden;
+  }
+  details.cli-accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    cursor: pointer;
+    font: 500 15.5px/1.3 var(--font-display);
+    color: var(--ink);
+  }
+  details.cli-accordion summary::-webkit-details-marker { display: none; }
+  .summary-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .summary-badge {
+    font: 500 12px/1 var(--font-sans);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-higher);
+    color: var(--ink-muted);
+  }
+  .cli-body {
+    padding: 0 22px 22px;
+  }
+  .cli-notice {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin: 0 0 18px;
+  }
+  .cli-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .cli-card {
+    background: var(--surface);
+    border: 1px solid var(--code-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .cli-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font: 500 13.5px/1 var(--font-sans);
+    color: var(--ink);
+  }
+  .copy-btn {
+    border: 1px solid var(--outline);
+    background: var(--surface-container);
+    color: var(--ink-muted);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font: 500 12px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--ink); background: var(--surface-high); }
+  .cli-card pre {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--code-bg);
+    font: 400 13px/1.5 var(--font-mono);
+    color: var(--ink-link);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--divider);
+    margin-top: 40px;
+    padding: 36px 72px;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13.5px;
+    color: var(--ink-subtle);
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-links a:hover { color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .header-inner { padding: 0 28px; }
+    .releases-container { padding: 64px 28px 60px; }
+    .site-footer { padding: 28px; }
+    .hero-section { flex-direction: column; gap: 24px; margin-bottom: 48px; }
+    .hero-title { font-size: 40px; }
+    .version-inner { grid-template-columns: 1fr; padding: 18px 0; }
+    .version-header { grid-column: 1; padding-right: 44px; }
+    .version-details { grid-column: 1; padding-right: 0; padding-top: 20px; }
+    .platforms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+    .cli-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .top-nav { display: none; }
+    .hero-title { font-size: 34px; letter-spacing: -0.6px; }
+    .tab-btn { font-size: 15.5px; }
+    .platforms-grid { grid-template-columns: 1fr; gap: 22px; }
+    .platform-col { padding: 0; }
+    .platform-col::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="brand" href="https://bios-system.net">
+        <span class="brand-mark">B</span>
+        <span>BiosSystem</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="https://bios-system.net">Products</a>
+        <a href="./" class="active">Releases</a>
+        <a href="https://github.com/BiosSystem" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="pill-btn secondary icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a id="latest-cta" class="pill-btn primary" href="#releases-root">
+        Download
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="releases-container" id="releases-root">
+  <section class="hero-section">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title">OriginalMS<br>Releases<span class="cursor-bar" aria-hidden="true"></span></h1>
+      <p class="hero-desc" id="hero-desc">
+        Download current and previous OriginalMS v62 server release archives.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a id="changelog-btn" class="changelog-pill" href="https://github.com/BiosSystem" target="_blank" rel="noopener">
+        View changelog
+      </a>
+    </div>
+  </section>
+
+  <div class="release-tabs" id="release-tabs" role="tablist" aria-label="Products"></div>
+  <div class="versions-list" id="versions-list" aria-live="polite"></div>
+  <div class="cli-section" id="cli-section" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div>BiosSystem Releases &middot; Served directly from GitHub Releases</div>
+  <div class="footer-links">
+    <a href="https://bios-system.net">bios-system.net</a>
+    <a href="https://github.com/BiosSystem" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/BiosSystem/BiosSystem/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+  </div>
+</footer>
+
+<script>
+  // Configure null for the unified multi-product hub, or a product id for a standalone repo page.
+  const SINGLE_PRODUCT = "originalms";
+
+  const ICONS = {
+    macOS: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-.01 2.96 1.07.08 2.16-.54 2.83-1.34"/></svg>',
+    Windows: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm8.2-1.18L21 3v8.6h-9.8V4.37zM3 12.4h7.35v7.1L3 18.45V12.4zm8.2 0H21V21l-9.8-1.37V12.4z"/></svg>',
+    Linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M8 9l3 2.5L8 14m5 0h3"/></svg>',
+    Android: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.87 3.24A11.43 11.43 0 0 0 12 8c-1.7 0-3.3.37-4.7 1.04L5.43 5.8a.5.5 0 1 0-.87.5L6.4 9.48A10.22 10.22 0 0 0 2 18h20a10.22 10.22 0 0 0-4.4-8.52zM7.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>',
+    Packages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    chevron: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>'
+  };
+
+  function fmtSize(bytes) {
+    if (!bytes || bytes <= 0) return "";
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + " MB";
+    if (bytes >= 1024) return Math.round(bytes / 1024) + " KB";
+    return bytes + " B";
+  }
+
+  function classifyAsset(name) {
+    const n = name.toLowerCase();
+    if (n.endsWith(".dmg") || n.includes("macos") || n.includes("darwin") || n.includes("osx")) return "macOS";
+    if (n.endsWith(".exe") || n.endsWith(".msi") || n.endsWith(".ps1") || n.includes("win")) return "Windows";
+    if (n.endsWith(".appimage") || n.endsWith(".deb") || n.endsWith(".rpm") || n.includes("linux")) return "Linux";
+    if (n.endsWith(".apk") || n.endsWith(".aab") || n.endsWith(".pck")) return "Android";
+    return "Packages";
+  }
+
+  function friendlyAssetLabel(name) {
+    const n = name.toLowerCase();
+    if (n.endsWith(".dmg") && (n.includes("aarch64") || n.includes("arm64"))) return "macOS Apple Silicon (.dmg)";
+    if (n.endsWith(".dmg")) return "macOS (.dmg)";
+    if (n.endsWith(".exe")) return "Windows x64 Installer (.exe)";
+    if (n.endsWith(".msi")) return "Windows Installer (.msi)";
+    if (n.endsWith(".appimage")) return "Linux x64 (.AppImage)";
+    if (n.endsWith(".deb")) return "Debian / Ubuntu (.deb)";
+    if (n.endsWith(".rpm")) return "Fedora / RHEL (.rpm)";
+    if (n.endsWith(".apk")) return "Android APK (.apk)";
+    if (n.endsWith(".pck")) return "Godot Resource Pack (.pck)";
+    if (n.endsWith(".whl")) return "Python Wheel (.whl)";
+    if (n.endsWith(".tar.gz")) return "Source Tarball (.tar.gz)";
+    if (n.endsWith(".ps1")) return "Standalone Script (.ps1)";
+    return name;
+  }
+
+  function groupAssets(assets) {
+    const groups = new Map();
+    const order = ["macOS", "Windows", "Linux", "Android", "Packages"];
+    for (const a of assets) {
+      const g = classifyAsset(a.name);
+      if (!groups.has(g)) groups.set(g, []);
+      groups.get(g).push(a);
+    }
+    return order.filter(k => groups.has(k)).map(k => ({ key: k, items: groups.get(k) }));
+  }
+
+  let catalog = { products: [] };
+  let activeTab = null;
+
+  function renderTabs() {
+    const el = document.getElementById("release-tabs");
+    if (SINGLE_PRODUCT) {
+      el.style.display = "none";
+      return;
+    }
+    el.innerHTML = "";
+    for (const p of catalog.products) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn" + (p.id === activeTab ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", p.id === activeTab ? "true" : "false");
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => {
+        activeTab = p.id;
+        renderTabs();
+        renderProduct(p, null);
+      });
+      el.appendChild(btn);
+    }
+  }
+
+  function renderProduct(product, requestedVersion) {
+    const changelogBtn = document.getElementById("changelog-btn");
+    changelogBtn.href = product.changelog;
+
+    const latestCta = document.getElementById("latest-cta");
+    if (product.releases.length && product.releases[0].assets.length) {
+      latestCta.href = product.releases[0].assets[0].url;
+    } else {
+      latestCta.href = product.changelog;
+    }
+
+    const list = document.getElementById("versions-list");
+    list.innerHTML = "";
+
+    const norm = v => (v || "").replace(/^v/i, "").toLowerCase();
+    const hasMatch = requestedVersion && product.releases.some(r => norm(r.tag) === norm(requestedVersion));
+
+    product.releases.forEach((rel, idx) => {
+      const expanded = hasMatch ? norm(rel.tag) === norm(requestedVersion) : idx === 0;
+      const row = document.createElement("div");
+      row.className = "version-row" + (expanded ? " expanded" : "");
+
+      const inner = document.createElement("div");
+      inner.className = "version-inner";
+
+      const header = document.createElement("div");
+      header.className = "version-header";
+      header.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        row.classList.toggle("expanded");
+      });
+
+      const lbl = document.createElement("span");
+      lbl.className = "version-label";
+      lbl.textContent = "Version";
+
+      const meta = document.createElement("div");
+      meta.className = "version-meta";
+      const link = document.createElement("a");
+      link.className = "version-link";
+      link.href = rel.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = rel.tag.replace(/^v(?=\d)/i, "");
+      meta.appendChild(link);
+      if (rel.date) {
+        const dt = document.createElement("span");
+        dt.className = "version-date";
+        dt.textContent = rel.date + (rel.prerelease ? " · Pre-release" : "");
+        meta.appendChild(dt);
+      }
+
+      header.appendChild(lbl);
+      header.appendChild(meta);
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "version-toggle";
+      toggleBtn.setAttribute("aria-label", "Toggle version " + rel.tag);
+      toggleBtn.innerHTML = ICONS.chevron;
+      toggleBtn.addEventListener("click", () => row.classList.toggle("expanded"));
+
+      const details = document.createElement("div");
+      details.className = "version-details";
+
+      const grouped = groupAssets(rel.assets);
+      if (!grouped.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-assets";
+        empty.innerHTML = 'No binary assets attached. <a class="version-link" target="_blank" rel="noopener" href="' + rel.url + '">Open release on GitHub</a>.';
+        details.appendChild(empty);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "platforms-grid";
+        for (const g of grouped) {
+          const col = document.createElement("div");
+          col.className = "platform-col";
+          const head = document.createElement("div");
+          head.className = "platform-head";
+          head.innerHTML = (ICONS[g.key] || ICONS.Packages) + "<span>" + g.key + "</span>";
+          col.appendChild(head);
+
+          const al = document.createElement("div");
+          al.className = "artifact-list";
+          for (const a of g.items) {
+            const dl = document.createElement("a");
+            dl.className = "download-link";
+            dl.href = a.url;
+            const label = friendlyAssetLabel(a.name);
+            const sz = fmtSize(a.size);
+            dl.innerHTML = ICONS.download + "<span>" + label + (sz ? '<span class="asset-size">' + sz + "</span>" : "") + "</span>";
+            al.appendChild(dl);
+          }
+          col.appendChild(al);
+          grid.appendChild(col);
+        }
+        details.appendChild(grid);
+      }
+
+      inner.appendChild(header);
+      inner.appendChild(details);
+      inner.appendChild(toggleBtn);
+      row.appendChild(inner);
+      list.appendChild(row);
+    });
+
+    // Optional collapsible CLI install block
+    const cliWrap = document.getElementById("cli-section");
+    if (product.cli) {
+      cliWrap.hidden = false;
+      cliWrap.innerHTML = "";
+      const det = document.createElement("details");
+      det.className = "cli-accordion";
+      const sum = document.createElement("summary");
+      sum.innerHTML = '<span class="summary-left">' + ICONS.Linux + "<span>" + product.cli.title + '</span><span class="summary-badge">' + product.cli.badge + "</span></span>" + ICONS.chevron;
+      det.appendChild(sum);
+
+      const body = document.createElement("div");
+      body.className = "cli-body";
+      const notice = document.createElement("p");
+      notice.className = "cli-notice";
+      notice.textContent = product.cli.notice;
+      body.appendChild(notice);
+
+      const grid = document.createElement("div");
+      grid.className = "cli-grid";
+      for (const blk of product.cli.blocks) {
+        const card = document.createElement("div");
+        card.className = "cli-card";
+        const chead = document.createElement("div");
+        chead.className = "cli-card-head";
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = blk.title;
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", () => {
+          navigator.clipboard?.writeText(blk.cmd).then(() => {
+            copy.textContent = "Copied";
+            setTimeout(() => { copy.textContent = "Copy"; }, 1600);
+          });
+        });
+        chead.appendChild(titleSpan);
+        chead.appendChild(copy);
+
+        const pre = document.createElement("pre");
+        pre.textContent = blk.cmd;
+        card.appendChild(chead);
+        card.appendChild(pre);
+        grid.appendChild(card);
+      }
+      body.appendChild(grid);
+      det.appendChild(body);
+      cliWrap.appendChild(det);
+    } else {
+      cliWrap.hidden = true;
+      cliWrap.innerHTML = "";
+    }
+  }
+
+  async function refreshLive(product) {
+    try {
+      const res = await fetch("https://api.github.com/repos/BiosSystem/" + product.repo + "/releases?per_page=20");
+      if (!res.ok) return;
+      const raw = await res.json();
+      if (!Array.isArray(raw) || !raw.length) return;
+      product.releases = raw.filter(r => !r.draft).map(r => ({
+        tag: r.tag_name,
+        name: r.name || r.tag_name,
+        date: (r.published_at || "").slice(0, 10),
+        url: r.html_url,
+        prerelease: Boolean(r.prerelease),
+        assets: (r.assets || []).map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })),
+      }));
+      if (activeTab === product.id) {
+        const params = new URLSearchParams(window.location.search);
+        renderProduct(product, params.get("version"));
+      }
+    } catch (_) {
+      // Static fallback snapshot already rendered.
+    }
+  }
+
+  // Theme toggle (light default matching reference)
+  const themeBtn = document.getElementById("theme-toggle");
+  try {
+    if (localStorage.getItem("biossystem-releases-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (_) {}
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("biossystem-releases-theme", "light"); } catch (_) {}
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("biossystem-releases-theme", "dark"); } catch (_) {}
+    }
+  });
+
+  async function init() {
+    const res = await fetch("./releases-data.json");
+    catalog = await res.json();
+    const params = new URLSearchParams(window.location.search);
+    const reqTab = (SINGLE_PRODUCT || params.get("tab") || "").toLowerCase();
+    const reqVersion = params.get("version");
+
+    const initial = catalog.products.find(p => p.id === reqTab || p.repo.toLowerCase() === reqTab) || catalog.products[0];
+    if (!initial) return;
+    activeTab = initial.id;
+    renderTabs();
+    renderProduct(initial, reqVersion);
+    refreshLive(initial);
+  }
+
+  init();
+</script>
+</body>
+</html>

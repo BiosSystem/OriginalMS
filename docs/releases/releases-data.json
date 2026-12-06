@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-06T11:00:52Z",
+  "products": [
+    {
+      "id": "originalms",
+      "label": "OriginalMS",
+      "repo": "OriginalMS",
+      "changelog": "https://github.com/BiosSystem/OriginalMS/releases",
+      "cli": null,
+      "releases": [
+        {
+          "tag": "v62.1.0",
+          "name": "v62.1.0",
+          "date": "2026-08-19",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v62.1.0",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v62.1.0.zip",
+              "size": 3939799,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v62.1.0/OriginalMS-v62.1.0.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v3.1.0-v62",
+          "name": "v3.1.0-v62 - Core Security & Scripting Phase",
+          "date": "2026-07-24",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v3.1.0-v62",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v3.1.0-v62.zip",
+              "size": 3939720,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v3.1.0-v62/OriginalMS-v3.1.0-v62.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v3.0.0-v62",
+          "name": "v3.0.0-v62 - V62 Boss Events & NPCs",
+          "date": "2026-07-23",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v3.0.0-v62",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v3.0.0-v62.zip",
+              "size": 3942736,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v3.0.0-v62/OriginalMS-v3.0.0-v62.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v2.0.0-docker",
+          "name": "v2.0.0-docker - Containerization Stack",
+          "date": "2026-07-10",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v2.0.0-docker",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v2.0.0-docker.zip",
+              "size": 3943458,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v2.0.0-docker/OriginalMS-v2.0.0-docker.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v1.1.0-classic",
+          "name": "v1.1.0-classic - Feature Enhancements",
+          "date": "2026-07-10",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v1.1.0-classic",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v1.1.0-classic.zip",
+              "size": 3943387,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v1.1.0-classic/OriginalMS-v1.1.0-classic.zip"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0-base",
+          "name": "v1.0.0-base - The English Foundation",
+          "date": "2026-07-10",
+          "url": "https://github.com/BiosSystem/OriginalMS/releases/tag/v1.0.0-base",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OriginalMS-v1.0.0-base.zip",
+              "size": 2953972,
+              "url": "https://github.com/BiosSystem/OriginalMS/releases/download/v1.0.0-base/OriginalMS-v1.0.0-base.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
