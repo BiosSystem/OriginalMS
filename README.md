@@ -102,6 +102,14 @@ For deep technical details, source branching strategy, deployment configuration,
 
 ### 👉 **[Read the OriginalMS Technical Wiki](docs/WIKI.md)** 👈
 
+## More from Bios System
+
+Current and earlier versions of OriginalMS are on the [downloads page](https://bios-system.net/s/repo-originalms-downloads).
+
+[Bios System](https://bios-system.net/s/repo-originalms-site) also makes Hallpazz (production access that ends by itself),
+Mergepazz (pull request reviews on your own servers, coming soon), Workspace Manager
+(desks, rooms and parking on one floor plan) and Sniplink (short links and QR codes).
+
 ---
 <div align="center">
   <i>Part of the <a href="https://github.com/BiosSystem">BiosSystem Suite</a></i>
