@@ -1,5 +1,7 @@
-## [Unreleased] - 2026-11-04
+## [Unreleased] - 2026-12-06
 
+- The container image builds with Maven 3.10.0 on Java 27. The code is still compiled for Java 8 and runs on the Java 8 image. (#41, #42)
+- Releases archive page under `docs/releases/`. (#43)
 - Dependabot: major-version updates are no longer proposed; majors are upgraded by hand. (#38)
 - Dependabot: weekly version updates (docker, github-actions, maven); minor and patch grouped, new releases held 7 days. (#28)
 
